@@ -111,9 +111,9 @@ pydl -r requirements.txt
 ```
 
 #### 3. Platform & Version Targeting
-Download dependencies optimized for a production target environment running **Python 3.10 on 64-bit Linux**, regardless of what operating system `pydl` is currently running on:
+Download dependencies optimized for a production target environment running **Python 3.10 on 64-bit Linux**, regardless of what operating system `pydl` is currently running on. The `--python` argument accepts formats like `3.10`, `310`, or `cp310`:
 ```bash
-pydl requests --python cp310 --abi cp310 --platform manylinux2014_x86_64
+pydl requests --python 3.10 --abi cp310 --platform manylinux2014_x86_64
 ```
 
 #### 4. Strict Security Check & JSON Output

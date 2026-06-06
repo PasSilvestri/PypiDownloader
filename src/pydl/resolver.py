@@ -33,6 +33,8 @@ def normalize_python_version(version_str: str) -> str:
     if re.match(r"^\d+\.\d+$", version_str):
         clean = version_str.replace(".", "")
         return f"cp{clean}"
+    if re.match(r"^\d+$", version_str):
+        return f"cp{version_str}"
     raise ValueError(f"Invalid Python version format: {version_str}")
 
 def format_size(bytes_size: int) -> str:
