@@ -25,6 +25,7 @@ dependencies = [
     "packaging>=23.0",
     "tqdm>=4.65.0",
     "aiofiles>=23.0",
+    "platformdirs>=4.0.0",
 ]
 
 [project.optional-dependencies]

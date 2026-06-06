@@ -4,7 +4,9 @@ import sqlite3
 import asyncio
 import threading
 import logging
+import os
 from typing import Optional
+from platformdirs import user_cache_dir
 
 logger = logging.getLogger("pydl")
 
@@ -14,7 +16,15 @@ class LocalMetadataCache:
     Holds a persistent connection to avoid per-operation open/close overhead (#24).
     PRAGMAs are set once at init time (#13). Falls back to in-memory with a WARNING (#14).
     """
-    def __init__(self, db_path: str = ".pydl_cache.db"):
+    def __init__(self, db_path: Optional[str] = None):
+        if db_path is None:
+            try:
+                cache_dir = user_cache_dir(appname="pydl")
+                os.makedirs(cache_dir, exist_ok=True)
+                db_path = os.path.join(cache_dir, "pydl_cache.db")
+            except Exception as e:
+                logger.warning(f"Failed to create standard cache directory, falling back to local file: {e}")
+                db_path = ".pydl_cache.db"
         self.db_path = db_path
         self.lock = threading.Lock()
         self._conn: Optional[sqlite3.Connection] = None
